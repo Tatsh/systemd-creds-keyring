@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from importlib.metadata import entry_points
 from typing import TYPE_CHECKING
+import json
+import subprocess as sp
 
 from keyring.errors import PasswordDeleteError, PasswordSetError
 import pytest
@@ -10,6 +12,8 @@ from keyrings.systemd_creds import Keyring
 
 if TYPE_CHECKING:
     from pathlib import Path
+
+    from pytest_mock import MockerFixture
 
 
 @pytest.mark.usefixtures('credentials_directory')
@@ -49,14 +53,67 @@ def test_get_password_without_directory(monkeypatch: pytest.MonkeyPatch) -> None
     assert Keyring().get_password('svc', 'user') is None
 
 
-def test_set_password_refused() -> None:
-    with pytest.raises(PasswordSetError):
+def test_set_password_without_file(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv('KEYRING_SYSTEMD_CREDS_FILE', raising=False)
+    with pytest.raises(PasswordSetError, match='KEYRING_SYSTEMD_CREDS_FILE'):
         Keyring().set_password('svc', 'user', 'new')
 
 
-def test_delete_password_refused() -> None:
-    with pytest.raises(PasswordDeleteError):
+@pytest.mark.usefixtures('credentials_directory')
+def test_delete_password_without_file(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv('KEYRING_SYSTEMD_CREDS_FILE', raising=False)
+    with pytest.raises(PasswordDeleteError, match='KEYRING_SYSTEMD_CREDS_FILE'):
         Keyring().delete_password('svc', 'user')
+
+
+def test_priority_with_file_only(encrypted_file: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv('CREDENTIALS_DIRECTORY', raising=False)
+    assert Keyring.priority == 9
+
+
+@pytest.mark.usefixtures('credentials_directory')
+def test_file_takes_precedence(encrypted_file: Path) -> None:
+    assert Keyring().get_password('deltona:mpr:google', 'a@b.c') is None
+    assert Keyring().get_password('svc', 'user') == 'secret'
+
+
+def test_set_and_delete_round_trip(encrypted_file: Path) -> None:
+    keyring = Keyring()
+    keyring.set_password('svc', 'user', 'new')
+    keyring.set_password('other', 'me', 'x')
+    assert keyring.get_password('svc', 'user') == 'new'
+    assert keyring.get_password('other', 'me') == 'x'
+    keyring.delete_password('other', 'me')
+    assert json.loads(encrypted_file.read_text(encoding='utf-8')) == {'svc': {'user': 'new'}}
+    assert not list(encrypted_file.parent.glob('.my-keyring.*'))
+
+
+def test_set_password_creates_file(encrypted_file: Path) -> None:
+    encrypted_file.unlink()
+    Keyring().set_password('svc', 'user', 'new')
+    assert json.loads(encrypted_file.read_text(encoding='utf-8')) == {'svc': {'user': 'new'}}
+
+
+@pytest.mark.usefixtures('encrypted_file')
+def test_delete_password_missing() -> None:
+    with pytest.raises(PasswordDeleteError, match='not found'):
+        Keyring().delete_password('svc', 'missing')
+
+
+@pytest.mark.parametrize(('method', 'args', 'error'), [
+    ('set_password', ('svc', 'user', 'new'), PasswordSetError),
+    ('delete_password', ('svc', 'user'), PasswordDeleteError),
+])
+def test_encrypt_failure_preserves_file(encrypted_file: Path, mocker: MockerFixture, method: str,
+                                        args: tuple[str, ...], error: type[Exception]) -> None:
+    mocker.patch('subprocess.run',
+                 side_effect=[
+                     sp.CompletedProcess((), 0, encrypted_file.read_text(encoding='utf-8'), ''),
+                     sp.CalledProcessError(1, (), stderr=b'No TPM2 device.\n'),
+                 ])
+    with pytest.raises(error, match=r'^No TPM2 device\.$'):
+        getattr(Keyring(), method)(*args)
+    assert json.loads(encrypted_file.read_text(encoding='utf-8')) == {'svc': {'user': 'secret'}}
 
 
 def test_entry_point_registered() -> None:

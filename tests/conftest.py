@@ -3,10 +3,16 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import NoReturn
+from typing import TYPE_CHECKING, Any, NoReturn
 import os
+import subprocess as sp
 
 import pytest
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
+
+    from pytest_mock import MockerFixture
 
 if os.getenv('_PYTEST_RAISE', '0') != '0':  # pragma no cover
 
@@ -45,3 +51,20 @@ def credentials_directory(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Pa
     )
     monkeypatch.setenv('CREDENTIALS_DIRECTORY', str(tmp_path))
     return tmp_path
+
+
+@pytest.fixture
+def encrypted_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, mocker: MockerFixture) -> Path:
+    """Encrypted credential file with a fake ``systemd-creds`` that stores plaintext."""
+    path = tmp_path / 'credstore' / 'my-keyring'
+    path.parent.mkdir()
+    path.write_text('{"svc": {"user": "secret"}}', encoding='utf-8')
+    monkeypatch.setenv('KEYRING_SYSTEMD_CREDS_FILE', str(path))
+
+    def run(args: Sequence[str], **kwargs: Any) -> sp.CompletedProcess[Any]:
+        if args[1] == 'decrypt':
+            return sp.CompletedProcess(args, 0, Path(args[3]).read_text(encoding='utf-8'), '')
+        return sp.CompletedProcess(args, 0, kwargs['input'], b'')
+
+    mocker.patch('subprocess.run', side_effect=run)
+    return path
