@@ -8,7 +8,7 @@ Keyring backend for systemd service credentials.
 
 .. only:: html
 
-   .. automodule:: keyrings.systemd_creds.utils
+   .. automodule:: keyrings.systemd_creds.backend
       :members:
 
    Indices and tables
