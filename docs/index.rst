@@ -3,7 +3,7 @@ keyrings-systemd-creds
 
 .. include:: badges.rst
 
-Read-only keyring backend for systemd service credentials.
+Keyring backend for systemd service credentials.
 
 
 .. only:: html

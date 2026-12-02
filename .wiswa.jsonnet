@@ -2,7 +2,7 @@ local utils = import 'utils.libsonnet';
 
 {
   uses_user_defaults: true,
-  description: 'Read-only keyring backend for systemd service credentials.',
+  description: 'Keyring backend for systemd service credentials.',
   keywords: ['credentials', 'keyring', 'secrets', 'systemd', 'systemd-creds'],
   project_name: 'keyrings-systemd-creds',
   version: '0.0.0',

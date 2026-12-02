@@ -4,11 +4,11 @@ requires = ["hatchling"]
 
 [dependency-groups]
 dev = [
-  "commitizen>=4.19.4",
+  "commitizen>=4.20.1",
   "cz-path>=0.0.7",
   "mypy>=2.4.1",
   "ruff==0.17.6",
-  "ty>=0.0.107",
+  "ty>=0.0.110",
   "yapf>=0.43.0"
 ]
 docs = [
@@ -41,13 +41,13 @@ classifiers = [
   "Typing :: Typed"
 ]
 dependencies = ["jaraco.classes>=3.4.0", "keyring>=25.7.0", "typing-extensions>=4.16.0"]
-description = "Read-only keyring backend for systemd service credentials."
+description = "Keyring backend for systemd service credentials."
 keywords = ["credentials", "keyring", "secrets", "systemd", "systemd-creds"]
 license = "MIT"
 name = "keyrings-systemd-creds"
 readme = "README.md"
 requires-python = ">=3.11.5,<4.0"
-version = "0.0.1"
+version = "0.0.0"
 
 [[project.authors]]
 email = "audvare@gmail.com"

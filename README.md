@@ -6,7 +6,7 @@
 [![PyPI - Version](https://img.shields.io/pypi/v/keyrings-systemd-creds)](https://pypi.org/project/keyrings-systemd-creds/)
 [![GitHub tag (with filter)](https://img.shields.io/github/v/tag/Tatsh/keyrings-systemd-creds)](https://github.com/Tatsh/keyrings-systemd-creds/tags)
 [![License](https://img.shields.io/github/license/Tatsh/keyrings-systemd-creds)](https://github.com/Tatsh/keyrings-systemd-creds/blob/master/LICENSE.txt)
-[![GitHub commits since latest release (by SemVer including pre-releases)](https://img.shields.io/github/commits-since/Tatsh/keyrings-systemd-creds/v0.0.1/master)](https://github.com/Tatsh/keyrings-systemd-creds/compare/v0.0.1...master)
+[![GitHub commits since latest release (by SemVer including pre-releases)](https://img.shields.io/github/commits-since/Tatsh/keyrings-systemd-creds/v0.0.0/master)](https://github.com/Tatsh/keyrings-systemd-creds/compare/v0.0.0...master)
 [![CodeQL](https://github.com/Tatsh/keyrings-systemd-creds/actions/workflows/codeql.yml/badge.svg)](https://github.com/Tatsh/keyrings-systemd-creds/actions/workflows/codeql.yml)
 [![QA](https://github.com/Tatsh/keyrings-systemd-creds/actions/workflows/qa.yml/badge.svg)](https://github.com/Tatsh/keyrings-systemd-creds/actions/workflows/qa.yml)
 [![Tests](https://github.com/Tatsh/keyrings-systemd-creds/actions/workflows/tests.yml/badge.svg)](https://github.com/Tatsh/keyrings-systemd-creds/actions/workflows/tests.yml)
@@ -30,7 +30,7 @@
 
 <!-- WISWA-GENERATED-README:STOP -->
 
-Read-only keyring backend for systemd service credentials.
+Keyring backend for systemd service credentials.
 
 ## Installation
 

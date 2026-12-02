@@ -1,8 +1,8 @@
 {
   "_wiswa": {
-    "commandLine": "wiswa -q --skip-remote -o /home/tatsh/dev/keyrings-systemd-creds",
-    "lastRun": "2026-11-21T03:48:09Z",
-    "version": "73e25f9"
+    "commandLine": "wiswa",
+    "lastRun": "2026-12-02T08:12:51Z",
+    "version": "d3b4644"
   },
   "contributors": ["Andrew Udvare <audvare@gmail.com>"],
   "cspell": {
@@ -40,7 +40,7 @@
     ],
     "useGitignore": true
   },
-  "description": "Read-only keyring backend for systemd service credentials.",
+  "description": "Keyring backend for systemd service credentials.",
   "devDependencies": {
     "@prettier/plugin-xml": "^3.4.2",
     "cspell": "^10.5.2",
@@ -124,5 +124,5 @@
     "test:cov": "yarn test --cov . --cov-branch --cov-report html --cov-report term-missing:skip-covered",
     "ty": "uv run ty check"
   },
-  "version": "0.0.1"
+  "version": "0.0.0"
 }

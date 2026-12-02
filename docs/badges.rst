@@ -16,8 +16,8 @@
       :target: https://github.com/Tatsh/keyrings-systemd-creds/blob/master/LICENSE.txt
       :alt: License
 
-   .. image:: https://img.shields.io/github/commits-since/Tatsh/keyrings-systemd-creds/v0.0.1/master
-      :target: https://github.com/Tatsh/keyrings-systemd-creds/compare/v0.0.1...master
+   .. image:: https://img.shields.io/github/commits-since/Tatsh/keyrings-systemd-creds/v0.0.0/master
+      :target: https://github.com/Tatsh/keyrings-systemd-creds/compare/v0.0.0...master
       :alt: GitHub commits since latest release (by SemVer including pre-releases)
 
    .. image:: https://github.com/Tatsh/keyrings-systemd-creds/actions/workflows/codeql.yml/badge.svg
