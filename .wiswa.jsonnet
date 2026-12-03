@@ -5,8 +5,9 @@ local utils = import 'utils.libsonnet';
   description: 'Keyring backend for systemd service credentials.',
   keywords: ['credentials', 'keyring', 'secrets', 'systemd', 'systemd-creds'],
   project_name: 'systemd-creds-keyring',
-  version: '0.0.1',
+  version: '0.1.0',
   want_main: false,
+  security_policy_supported_versions: { '0.1.x': ':white_check_mark:' },
   pyproject+: {
     project+: {
       'entry-points'+: {

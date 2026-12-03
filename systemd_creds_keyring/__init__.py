@@ -19,4 +19,4 @@ from __future__ import annotations
 from .backend import CONFIG_SECTION, CREDENTIAL_NAME, FILE_ENV_VAR, Keyring
 
 __all__ = ('CONFIG_SECTION', 'CREDENTIAL_NAME', 'FILE_ENV_VAR', 'Keyring')
-__version__ = '0.0.1'
+__version__ = '0.1.0'

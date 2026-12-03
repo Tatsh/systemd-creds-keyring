@@ -9,6 +9,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [unreleased]
 
+## [0.1.0] - 2026-12-03
+
 ### Added
 
 - The encrypted file can be set with `file` in the `[systemd_creds_keyring]` section of keyring's
@@ -26,5 +28,6 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 First version.
 
-[unreleased]: https://github.com/Tatsh/systemd-creds-keyring/compare/v0.0.1...HEAD
+[unreleased]: https://github.com/Tatsh/systemd-creds-keyring/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Tatsh/systemd-creds-keyring/compare/v0.0.1...v0.1.0
 [0.0.1]: https://github.com/Tatsh/systemd-creds-keyring/releases/tag/v0.0.1
