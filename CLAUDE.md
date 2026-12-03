@@ -1,4 +1,4 @@
-# Keyrings-systemd-creds Memory
+# Systemd-creds-keyring Memory
 
 See @README.md for an overview of this project.
 

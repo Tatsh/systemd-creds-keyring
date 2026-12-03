@@ -1,47 +1,47 @@
 .. only:: html
 
-   .. image:: https://img.shields.io/pypi/pyversions/keyrings-systemd-creds.svg?color=blue&logo=python&logoColor=white
+   .. image:: https://img.shields.io/pypi/pyversions/systemd-creds-keyring.svg?color=blue&logo=python&logoColor=white
       :target: https://www.python.org/
       :alt: Python versions
 
-   .. image:: https://img.shields.io/pypi/v/keyrings-systemd-creds
-      :target: https://pypi.org/project/keyrings-systemd-creds/
+   .. image:: https://img.shields.io/pypi/v/systemd-creds-keyring
+      :target: https://pypi.org/project/systemd-creds-keyring/
       :alt: PyPI - Version
 
-   .. image:: https://img.shields.io/github/v/tag/Tatsh/keyrings-systemd-creds
-      :target: https://github.com/Tatsh/keyrings-systemd-creds/tags
+   .. image:: https://img.shields.io/github/v/tag/Tatsh/systemd-creds-keyring
+      :target: https://github.com/Tatsh/systemd-creds-keyring/tags
       :alt: GitHub tag (with filter)
 
-   .. image:: https://img.shields.io/github/license/Tatsh/keyrings-systemd-creds
-      :target: https://github.com/Tatsh/keyrings-systemd-creds/blob/master/LICENSE.txt
+   .. image:: https://img.shields.io/github/license/Tatsh/systemd-creds-keyring
+      :target: https://github.com/Tatsh/systemd-creds-keyring/blob/master/LICENSE.txt
       :alt: License
 
-   .. image:: https://img.shields.io/github/commits-since/Tatsh/keyrings-systemd-creds/v0.0.1/master
-      :target: https://github.com/Tatsh/keyrings-systemd-creds/compare/v0.0.1...master
+   .. image:: https://img.shields.io/github/commits-since/Tatsh/systemd-creds-keyring/v0.0.1/master
+      :target: https://github.com/Tatsh/systemd-creds-keyring/compare/v0.0.1...master
       :alt: GitHub commits since latest release (by SemVer including pre-releases)
 
-   .. image:: https://github.com/Tatsh/keyrings-systemd-creds/actions/workflows/codeql.yml/badge.svg
-      :target: https://github.com/Tatsh/keyrings-systemd-creds/actions/workflows/codeql.yml
+   .. image:: https://github.com/Tatsh/systemd-creds-keyring/actions/workflows/codeql.yml/badge.svg
+      :target: https://github.com/Tatsh/systemd-creds-keyring/actions/workflows/codeql.yml
       :alt: CodeQL
 
-   .. image:: https://github.com/Tatsh/keyrings-systemd-creds/actions/workflows/qa.yml/badge.svg
-      :target: https://github.com/Tatsh/keyrings-systemd-creds/actions/workflows/qa.yml
+   .. image:: https://github.com/Tatsh/systemd-creds-keyring/actions/workflows/qa.yml/badge.svg
+      :target: https://github.com/Tatsh/systemd-creds-keyring/actions/workflows/qa.yml
       :alt: QA
 
-   .. image:: https://github.com/Tatsh/keyrings-systemd-creds/actions/workflows/tests.yml/badge.svg
-      :target: https://github.com/Tatsh/keyrings-systemd-creds/actions/workflows/tests.yml
+   .. image:: https://github.com/Tatsh/systemd-creds-keyring/actions/workflows/tests.yml/badge.svg
+      :target: https://github.com/Tatsh/systemd-creds-keyring/actions/workflows/tests.yml
       :alt: Tests
 
-   .. image:: https://coveralls.io/repos/github/Tatsh/keyrings-systemd-creds/badge.svg?branch=master
-      :target: https://coveralls.io/github/Tatsh/keyrings-systemd-creds?branch=master
+   .. image:: https://coveralls.io/repos/github/Tatsh/systemd-creds-keyring/badge.svg?branch=master
+      :target: https://coveralls.io/github/Tatsh/systemd-creds-keyring?branch=master
       :alt: Coverage Status
 
    .. image:: https://img.shields.io/badge/Dependabot-enabled-blue?logo=dependabot
       :target: https://github.com/dependabot
       :alt: Dependabot
 
-   .. image:: https://readthedocs.org/projects/keyrings-systemd-creds/badge/?version=latest
-      :target: https://keyrings-systemd-creds.readthedocs.org/?badge=latest
+   .. image:: https://readthedocs.org/projects/systemd-creds-keyring/badge/?version=latest
+      :target: https://systemd-creds-keyring.readthedocs.org/?badge=latest
       :alt: Documentation Status
 
    .. image:: https://www.mypy-lang.org/static/mypy_badge.svg
@@ -60,16 +60,16 @@
       :target: https://github.com/astral-sh/ruff
       :alt: Ruff
 
-   .. image:: https://static.pepy.tech/badge/keyrings-systemd-creds/month
-      :target: https://pepy.tech/project/keyrings-systemd-creds
+   .. image:: https://static.pepy.tech/badge/systemd-creds-keyring/month
+      :target: https://pepy.tech/project/systemd-creds-keyring
       :alt: Downloads
 
-   .. image:: https://img.shields.io/github/stars/Tatsh/keyrings-systemd-creds?logo=github&style=flat
-      :target: https://github.com/Tatsh/keyrings-systemd-creds/stargazers
+   .. image:: https://img.shields.io/github/stars/Tatsh/systemd-creds-keyring?logo=github&style=flat
+      :target: https://github.com/Tatsh/systemd-creds-keyring/stargazers
       :alt: Stargazers
 
-   .. image:: https://results.pre-commit.ci/badge/github/Tatsh/keyrings-systemd-creds/master.svg
-      :target: https://results.pre-commit.ci/latest/github/Tatsh/keyrings-systemd-creds/master
+   .. image:: https://results.pre-commit.ci/badge/github/Tatsh/systemd-creds-keyring/master.svg
+      :target: https://results.pre-commit.ci/latest/github/Tatsh/systemd-creds-keyring/master
       :alt: pre-commit.ci status
 
    .. image:: https://img.shields.io/badge/Prettier-black?logo=prettier

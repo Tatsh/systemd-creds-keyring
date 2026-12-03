@@ -53,8 +53,8 @@ all rules in `.claude/rules/python.md`.
 ## Workflow
 
 1. Read `pyproject.toml` to get the list of all entry points in `[project.scripts]`.
-2. For each command module in `keyrings/systemd_creds/commands/`
-   or just `keyrings/systemd_creds/main.py`:
+2. For each command module in `systemd_creds_keyring/commands/`
+   or just `systemd_creds_keyring/main.py`:
    a. Read the file.
    b. Run each check above against every command.
    c. Apply fixes directly to the file.

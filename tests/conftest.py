@@ -42,6 +42,16 @@ def recover_stale_process_cwd(request: pytest.FixtureRequest) -> None:
         os.chdir(Path(request.config.rootpath))
 
 
+@pytest.fixture(autouse=True)
+def keyring_config_root(tmp_path_factory: pytest.TempPathFactory,
+                        monkeypatch: pytest.MonkeyPatch) -> Path:
+    """Empty keyring config root, so the user's ``keyringrc.cfg`` never affects a test."""
+    config_home = tmp_path_factory.mktemp('config')
+    monkeypatch.setenv('XDG_CONFIG_HOME', str(config_home))
+    (root := config_home / 'python_keyring').mkdir()
+    return root
+
+
 @pytest.fixture
 def credentials_directory(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     """Credentials directory holding a ``keyring`` credential, as systemd would provide it."""

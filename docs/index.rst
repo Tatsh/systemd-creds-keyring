@@ -1,4 +1,4 @@
-keyrings-systemd-creds
+systemd-creds-keyring
 =============================
 
 .. include:: badges.rst
@@ -8,7 +8,7 @@ Keyring backend for systemd service credentials.
 
 .. only:: html
 
-   .. automodule:: keyrings.systemd_creds.backend
+   .. automodule:: systemd_creds_keyring.backend
       :members:
 
    Indices and tables

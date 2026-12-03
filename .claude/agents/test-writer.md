@@ -9,7 +9,7 @@ Generates tests following the project's established patterns and conventions.
 
 ## Role
 
-You write comprehensive pytest test suites for keyrings-systemd-creds. Follow all conventions in
+You write comprehensive pytest test suites for systemd-creds-keyring. Follow all conventions in
 `.claude/rules/python-tests.md` and
 `.claude/rules/python.md`.
 
@@ -30,7 +30,7 @@ Use the `runner` fixture (type `CliRunner`):
 
 ```python
 def test_my_command_success(runner: CliRunner, mocker: MockerFixture) -> None:
-    mock_func = mocker.patch('keyrings.systemd_creds.commands.module.some_function')
+    mock_func = mocker.patch('systemd_creds_keyring.commands.module.some_function')
     result = runner.invoke(my_command_main, ['arg1', '--flag'])
     assert result.exit_code == 0
     mock_func.assert_called_once()

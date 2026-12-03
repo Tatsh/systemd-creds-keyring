@@ -9,9 +9,22 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [unreleased]
 
+### Added
+
+- The encrypted file can be set with `file` in the `[systemd_creds_keyring]` section of keyring's
+  `keyringrc.cfg`, as an alternative to `KEYRING_SYSTEMD_CREDS_FILE`. The environment variable
+  takes precedence.
+
+### Changed
+
+- The project is renamed to `systemd-creds-keyring` and the module to `systemd_creds_keyring`.
+  The `keyrings` namespace package is gone, because `keyrings.alt` ships `keyrings/__init__.py`,
+  which made `keyrings.systemd_creds` impossible to import alongside it. Select the backend as
+  `systemd_creds_keyring.Keyring`.
+
 ## [0.0.1] - 2026-12-02
 
 First version.
 
-[unreleased]: https://github.com/Tatsh/keyrings-systemd-creds/compare/v0.0.1...HEAD
-[0.0.1]: https://github.com/Tatsh/keyrings-systemd-creds/releases/tag/v0.0.1
+[unreleased]: https://github.com/Tatsh/systemd-creds-keyring/compare/v0.0.1...HEAD
+[0.0.1]: https://github.com/Tatsh/systemd-creds-keyring/releases/tag/v0.0.1

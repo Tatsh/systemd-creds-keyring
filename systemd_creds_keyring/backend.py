@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from configparser import ConfigParser
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import Any
@@ -12,10 +13,17 @@ import subprocess as sp
 from jaraco.classes import properties
 from keyring.backend import KeyringBackend
 from keyring.errors import PasswordDeleteError, PasswordSetError
+from keyring.util.platform_ import config_root
 from typing_extensions import override
 
-__all__ = ('CREDENTIAL_NAME', 'FILE_ENV_VAR', 'Keyring')
+__all__ = ('CONFIG_SECTION', 'CREDENTIAL_NAME', 'FILE_ENV_VAR', 'Keyring')
 
+CONFIG_SECTION = 'systemd_creds_keyring'
+"""
+Section of ``keyringrc.cfg`` whose ``file`` option is used when :py:data:`FILE_ENV_VAR` is unset.
+
+:meta hide-value:
+"""
 CREDENTIAL_NAME = 'keyring'
 """Name of the credential the backend reads."""
 FILE_ENV_VAR = 'KEYRING_SYSTEMD_CREDS_FILE'
@@ -34,7 +42,11 @@ def _credential_path() -> Path | None:
 
 
 def _encrypted_path() -> Path | None:
-    return Path(value) if (value := os.environ.get(FILE_ENV_VAR)) else None
+    if not (value := os.environ.get(FILE_ENV_VAR)):
+        config = ConfigParser()
+        config.read(config_root() / 'keyringrc.cfg', encoding='utf-8')
+        value = config.get(CONFIG_SECTION, 'file', fallback='')
+    return Path(value) if value else None
 
 
 def _load() -> dict[str, dict[str, Any]]:
@@ -54,7 +66,8 @@ def _load() -> dict[str, dict[str, Any]]:
 
 def _save(data: dict[str, dict[str, Any]]) -> None:
     if (path := _encrypted_path()) is None:
-        msg = f'Writing requires `{FILE_ENV_VAR}`.'
+        msg = (f'Writing requires `{FILE_ENV_VAR}` or `file` in `[{CONFIG_SECTION}]` of '
+               '`keyringrc.cfg`.')
         raise PasswordSetError(msg)
     # ruff: ignore[start-process-with-partial-path]
     encrypted = sp.run(('systemd-creds', 'encrypt', f'--name={CREDENTIAL_NAME}', '-', '-'),
@@ -70,10 +83,11 @@ class Keyring(KeyringBackend):
     """
     Keyring that stores secrets in a systemd credential.
 
-    Reads come from the encrypted file specified by :py:data:`FILE_ENV_VAR` when set, and otherwise
-    from the credential systemd passed to the service. Writes go to the encrypted file only. A
-    running service sees a write after the next restart unless it also has :py:data:`FILE_ENV_VAR`
-    set.
+    Reads come from the encrypted file specified by :py:data:`FILE_ENV_VAR`, or by the ``file``
+    option in the :py:data:`CONFIG_SECTION` section of ``keyringrc.cfg`` when the variable is
+    unset, and otherwise from the credential systemd passed to the service. Writes go to the
+    encrypted file only. A running service sees a write after the next restart unless it also reads
+    the encrypted file.
     """
     def __init__(self) -> None:
         super().__init__()  # type: ignore[no-untyped-call]
@@ -92,11 +106,13 @@ class Keyring(KeyringBackend):
         Raises
         ------
         RuntimeError
-            If the process has no credential named :py:data:`CREDENTIAL_NAME` and
-            :py:data:`FILE_ENV_VAR` is unset.
+            If the process has no credential named :py:data:`CREDENTIAL_NAME` and no encrypted file
+            is configured.
         """
         if _credential_path() is None and _encrypted_path() is None:
-            msg = f'No systemd credential named `{CREDENTIAL_NAME}` and `{FILE_ENV_VAR}` is unset.'
+            msg = (
+                f'No systemd credential named `{CREDENTIAL_NAME}`, `{FILE_ENV_VAR}` is unset, and '
+                f'`keyringrc.cfg` has no `file` in `[{CONFIG_SECTION}]`.')
             raise RuntimeError(msg)
         return 9
 
@@ -121,7 +137,7 @@ class Keyring(KeyringBackend):
         Raises
         ------
         PasswordSetError
-            If :py:data:`FILE_ENV_VAR` is unset or ``systemd-creds`` fails.
+            If no encrypted file is configured or ``systemd-creds`` fails.
         """
         # ponytail: read-modify-write without a lock, so concurrent writers can lose an update.
         data = _load()
@@ -139,7 +155,7 @@ class Keyring(KeyringBackend):
         Raises
         ------
         PasswordDeleteError
-            If the secret does not exist, :py:data:`FILE_ENV_VAR` is unset, or ``systemd-creds``
+            If the secret does not exist, no encrypted file is configured, or ``systemd-creds``
             fails.
         """
         data = _load()

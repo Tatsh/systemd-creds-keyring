@@ -68,9 +68,9 @@ html_theme_options = {
             'name': 'Switch to system preference'
         }
     }],
-    'repo_name': 'keyrings-systemd-creds',
-    'repo_url': 'https://github.com/Tatsh/keyrings-systemd-creds',
-    'site_url': 'https://keyrings-systemd-creds.readthedocs.org',
+    'repo_name': 'systemd-creds-keyring',
+    'repo_url': 'https://github.com/Tatsh/systemd-creds-keyring',
+    'site_url': 'https://systemd-creds-keyring.readthedocs.org',
     'toc_title_is_page_title': True
 }
 intersphinx_mapping = {'python': ('https://docs.python.org/3', None)}

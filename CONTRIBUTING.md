@@ -1,6 +1,6 @@
-# How to contribute to keyrings-systemd-creds
+# How to contribute to systemd-creds-keyring
 
-Thank you for your interest in contributing to keyrings-systemd-creds! Please follow these
+Thank you for your interest in contributing to systemd-creds-keyring! Please follow these
 guidelines to help maintain code quality and consistency.
 
 ## General Guidelines

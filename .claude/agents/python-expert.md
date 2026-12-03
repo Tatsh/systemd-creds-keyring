@@ -1,11 +1,11 @@
 ---
 name: python-expert
-description: Expert-level Python author for non-trivial implementation work in the keyrings-systemd-creds project. Use when the task needs idiomatic, production-quality Python beyond a simple edit.
+description: Expert-level Python author for non-trivial implementation work in the systemd-creds-keyring project. Use when the task needs idiomatic, production-quality Python beyond a simple edit.
 ---
 
 # Python Expert Agent
 
-General-purpose expert-level Python coding agent for the keyrings-systemd-creds project.
+General-purpose expert-level Python coding agent for the systemd-creds-keyring project.
 
 ## Role
 
@@ -35,14 +35,14 @@ conventions defined in the rule files under `.claude/rules/`.
   @click.option('-d', '--debug', is_flag=True)
   def my_command(debug: bool = False) -> None:
       """Do something."""
-      setup_logging(debug=debug, loggers={'keyrings.systemd_creds': {}})
+      setup_logging(debug=debug, loggers={'systemd_creds_keyring': {}})
   ```
 
   Additional third-party loggers can be added as needed:
 
   ```python
   setup_logging(debug=debug, loggers={
-      'keyrings.systemd_creds': {},
+      'systemd_creds_keyring': {},
       'urllib3': {},
       'soupsieve': {},
   })
@@ -214,12 +214,12 @@ text, not Sphinx references. Use `soup : bs4.Tag` not `` soup : :py:class:`~bs4.
 In descriptive prose within docstrings, use Sphinx cross-references when referring to other types,
 modules, or functions:
 
-- `` :py:mod:`keyrings.systemd_creds.string` `` for modules
-- `` :py:func:`keyrings.systemd_creds.string.slugify` `` for functions
-- `` :py:class:`keyrings.systemd_creds.typing.ProbeDict` `` for classes
+- `` :py:mod:`systemd_creds_keyring.string` `` for modules
+- `` :py:func:`systemd_creds_keyring.string.slugify` `` for functions
+- `` :py:class:`systemd_creds_keyring.typing.ProbeDict` `` for classes
 - `` :py:meth:`MyClass.my_method` `` for methods
 - Use `~` to shorten the displayed name:
-  `` :py:func:`~keyrings.systemd_creds.string.slugify` `` renders as `slugify`
+  `` :py:func:`~systemd_creds_keyring.string.slugify` `` renders as `slugify`
 - This applies to third-party types as well: `` :py:class:`~pathlib.Path` ``,
   `` :py:func:`~json.dumps` ``, `` :py:class:`~click.Context` ``, etc.
 

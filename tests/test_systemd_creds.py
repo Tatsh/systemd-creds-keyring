@@ -8,7 +8,7 @@ import subprocess as sp
 from keyring.errors import PasswordDeleteError, PasswordSetError
 import pytest
 
-from keyrings.systemd_creds import Keyring
+from systemd_creds_keyring import Keyring
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -94,6 +94,40 @@ def test_set_password_creates_file(encrypted_file: Path) -> None:
     assert json.loads(encrypted_file.read_text(encoding='utf-8')) == {'svc': {'user': 'new'}}
 
 
+def test_config_file_used_without_env_var(encrypted_file: Path, keyring_config_root: Path,
+                                          monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv('KEYRING_SYSTEMD_CREDS_FILE')
+    monkeypatch.delenv('CREDENTIALS_DIRECTORY', raising=False)
+    (keyring_config_root / 'keyringrc.cfg').write_text(
+        f'[systemd_creds_keyring]\nfile = {encrypted_file}\n', encoding='utf-8')
+    assert Keyring.priority == 9
+    keyring = Keyring()
+    assert keyring.get_password('svc', 'user') == 'secret'
+    keyring.set_password('svc', 'other', 'new')
+    assert json.loads(encrypted_file.read_text(encoding='utf-8')) == {
+        'svc': {
+            'other': 'new',
+            'user': 'secret'
+        }
+    }
+
+
+def test_env_var_overrides_config_file(encrypted_file: Path, keyring_config_root: Path) -> None:
+    (keyring_config_root / 'keyringrc.cfg').write_text(
+        f'[systemd_creds_keyring]\nfile = {encrypted_file.parent / "missing"}\n', encoding='utf-8')
+    assert Keyring().get_password('svc', 'user') == 'secret'
+
+
+def test_config_file_without_section(keyring_config_root: Path,
+                                     monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv('KEYRING_SYSTEMD_CREDS_FILE', raising=False)
+    monkeypatch.delenv('CREDENTIALS_DIRECTORY', raising=False)
+    (keyring_config_root / 'keyringrc.cfg').write_text(
+        '[backend]\ndefault-keyring = systemd_creds_keyring.Keyring\n', encoding='utf-8')
+    with pytest.raises(RuntimeError, match='No systemd credential'):
+        _ = Keyring.priority
+
+
 @pytest.mark.usefixtures('encrypted_file')
 def test_delete_password_missing() -> None:
     with pytest.raises(PasswordDeleteError, match='not found'):
@@ -118,4 +152,4 @@ def test_encrypt_failure_preserves_file(encrypted_file: Path, mocker: MockerFixt
 
 def test_entry_point_registered() -> None:
     (ep,) = entry_points(group='keyring.backends', name='systemd-creds')
-    assert ep.value == 'keyrings.systemd_creds'
+    assert ep.value == 'systemd_creds_keyring'

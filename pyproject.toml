@@ -8,7 +8,7 @@ dev = [
   "cz-path>=0.0.7",
   "mypy>=2.4.1",
   "ruff==0.17.6",
-  "ty>=0.0.110",
+  "ty>=0.0.112",
   "yapf>=0.43.0"
 ]
 docs = [
@@ -44,7 +44,7 @@ dependencies = ["jaraco.classes>=3.4.0", "keyring>=25.7.0", "typing-extensions>=
 description = "Keyring backend for systemd service credentials."
 keywords = ["credentials", "keyring", "secrets", "systemd", "systemd-creds"]
 license = "MIT"
-name = "keyrings-systemd-creds"
+name = "systemd-creds-keyring"
 readme = "README.md"
 requires-python = ">=3.11.5,<4.0"
 version = "0.0.1"
@@ -54,17 +54,17 @@ email = "audvare@gmail.com"
 name = "Andrew Udvare"
 
 [project.entry-points."keyring.backends"]
-systemd-creds = "keyrings.systemd_creds"
+systemd-creds = "systemd_creds_keyring"
 
 [project.urls]
-Issues = "https://github.com/Tatsh/keyrings-systemd-creds/issues"
-documentation = "https://keyrings-systemd-creds.readthedocs.org"
-homepage = "https://tatsh.github.io/keyrings-systemd-creds/"
-repository = "https://github.com/Tatsh/keyrings-systemd-creds"
+Issues = "https://github.com/Tatsh/systemd-creds-keyring/issues"
+documentation = "https://systemd-creds-keyring.readthedocs.org"
+homepage = "https://tatsh.github.io/systemd-creds-keyring/"
+repository = "https://github.com/Tatsh/systemd-creds-keyring"
 
 [tool.commitizen]
 name = "cz_path"
-remove_path_prefixes = ["include", "keyrings/systemd_creds", "src"]
+remove_path_prefixes = ["include", "src", "systemd_creds_keyring"]
 tag_format = "v$version"
 version_files = [
   ".wiswa.jsonnet",
@@ -72,8 +72,8 @@ version_files = [
   "README.md",
   "docs/badges.rst",
   "docs/index.rst",
-  "keyrings/systemd_creds/__init__.py",
-  "package.json"
+  "package.json",
+  "systemd_creds_keyring/__init__.py"
 ]
 version_provider = "pep621"
 
@@ -90,10 +90,10 @@ omit = ["conftest.py", "tests.py", "tests/*/test_*.py", "tests/test_*.py"]
 max-line-length = 100
 
 [tool.hatch.build.targets.sdist]
-include = ["keyrings", "tests"]
+include = ["systemd_creds_keyring", "tests"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["keyrings"]
+packages = ["systemd_creds_keyring"]
 
 [tool.mypy]
 cache_dir = "~/.cache/mypy"
@@ -109,7 +109,7 @@ warn_unreachable = true
 deprecateTypingAliases = true
 enableExperimentalFeatures = true
 exclude = [".sbclaude-venv", ".venv", "**/node_modules", "**/__pycache__", "**/.*"]
-include = ["./keyrings", "./tests"]
+include = ["./systemd_creds_keyring", "./tests"]
 pythonPlatform = "Linux"
 pythonVersion = "3.11"
 reportCallInDefaultInitializer = "warning"
@@ -169,7 +169,7 @@ multiline-quotes = "double"
 case-sensitive = true
 combine-as-imports = true
 from-first = true
-known-first-party = ["keyrings"]
+known-first-party = ["systemd_creds_keyring"]
 required-imports = ["from __future__ import annotations"]
 section-order = ["future", "standard-library", "third-party", "first-party", "local-folder"]
 

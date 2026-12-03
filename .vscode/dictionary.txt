@@ -18,7 +18,6 @@ dataclasses
 datatable
 datatables
 debugpy
-delenv
 docstrings
 doctree
 doctrees
@@ -42,6 +41,7 @@ jaraco
 jinja
 jsonnet
 jsonschema
+keyringrc
 kwargs
 lextudio
 libera
@@ -99,7 +99,6 @@ ubyte
 udvare
 undraft
 undrafted
-usefixtures
 vendored
 venv
 virtualenv
