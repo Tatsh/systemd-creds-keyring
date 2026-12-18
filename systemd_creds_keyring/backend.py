@@ -94,7 +94,7 @@ class Keyring(KeyringBackend):
 
     @properties.classproperty
     @override
-    def priority(cls) -> float:  # ruff: ignore[invalid-first-argument-name-for-method]
+    def priority(cls) -> float:  # ruff: ignore[instance-method-receiver-not-named-self]
         """
         Rank the backend above the desktop keyrings when a credential source is configured.
 
